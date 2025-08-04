@@ -1,0 +1,114 @@
+/* Responsive utilities and mobile optimizations */
+
+/* Ensure proper touch target sizes on mobile */
+@media (max-width: 768px) {
+  button, 
+  [role="button"], 
+  input[type="button"], 
+  input[type="submit"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Improve tap targets for mobile */
+  .tab-button {
+    padding: 12px 8px;
+  }
+  
+  /* Optimize text sizes for mobile readability */
+  .text-xs {
+    font-size: 0.75rem;
+  }
+  
+  .text-sm {
+    font-size: 0.875rem;
+  }
+}
+
+/* Improve scrolling on mobile devices */
+* {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Prevent horizontal scroll on small screens */
+body, html {
+  overflow-x: hidden;
+}
+
+/* Safe area handling for devices with notches */
+@supports (padding-top: env(safe-area-inset-top)) {
+  .mobile-header {
+    padding-top: max(1rem, env(safe-area-inset-top));
+  }
+  
+  .mobile-footer {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}
+
+/* High contrast mode improvements */
+@media (prefers-contrast: high) {
+  .border-gray-200 {
+    border-color: #000 !important;
+  }
+  
+  .border-gray-300 {
+    border-color: #000 !important;
+  }
+  
+  .text-gray-600 {
+    color: #000 !important;
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Better focus indicators for keyboard navigation */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Improve code editor touch interaction */
+.cm-editor {
+  touch-action: manipulation;
+}
+
+.cm-scroller {
+  touch-action: pan-y;
+}
+
+/* Mobile-specific improvements for chat interface */
+@media (max-width: 768px) {
+  /* Larger touch targets for mobile chat */
+  .chat-input {
+    padding: 12px 16px;
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+  
+  .chat-button {
+    padding: 12px 16px;
+    min-height: 48px;
+  }
+  
+  /* Better spacing for mobile */
+  .mobile-spacing {
+    padding: 1rem;
+  }
+  
+  /* Optimized font sizes */
+  .mobile-text {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}

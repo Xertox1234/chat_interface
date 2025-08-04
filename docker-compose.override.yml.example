@@ -1,0 +1,38 @@
+# Docker Compose Override Example
+# Copy this file to docker-compose.override.yml for local development overrides
+# docker-compose.override.yml is automatically loaded and ignored by git
+
+version: '3.8'
+
+services:
+  # Example: Override ports for local development
+  backend:
+    ports:
+      - "9000:9000"
+  
+  frontend:
+    ports:
+      - "9001:9001"
+  
+  postgres:
+    ports:
+      - "5432:5432"
+  
+  # Example: Add volumes for hot-reloading
+  backend:
+    volumes:
+      - ./backend/src:/app/src
+      - ./backend/package.json:/app/package.json
+  
+  frontend:
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/public:/app/public
+      - ./frontend/package.json:/app/package.json
+
+  # Example: Enable development tools by default
+  pgadmin:
+    profiles: []  # Remove profile requirement for development
+  
+  redis-commander:
+    profiles: []  # Remove profile requirement for development
